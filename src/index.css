@@ -4,8 +4,8 @@
 
 :root {
   --bg: #09090B;
-  --accent: #C9A84C;
-  --accent-hover: #D9B85C;
+  --accent: #B8955A;
+  --accent-hover: #C8A56A;
   --text: #FAFAFA;
   --text-secondary: #A1A1AA;
   --text-muted: #71717A;
@@ -27,6 +27,11 @@
 }
 
 /* Animations */
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;

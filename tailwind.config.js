@@ -9,8 +9,8 @@ export default {
       colors: {
         bg: '#09090B',
         accent: {
-          DEFAULT: '#C9A84C',
-          hover: '#D9B85C',
+          DEFAULT: '#B8955A',
+          hover: '#C8A56A',
         },
         muted: '#71717A',
         subtle: '#A1A1AA',

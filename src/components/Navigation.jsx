@@ -53,7 +53,7 @@ const Navigation = () => {
               onClick={() => scrollTo('contact')}
               className="px-5 py-2 bg-accent hover:bg-accent-hover text-bg font-semibold rounded-full transition-all text-sm hover:shadow-lg hover:shadow-accent/15"
             >
-              Book a walkthrough
+              Request a free scan
             </button>
           </div>
 
@@ -89,7 +89,7 @@ const Navigation = () => {
               onClick={() => scrollTo('contact')}
               className="block w-full text-center px-5 py-2 bg-accent hover:bg-accent-hover text-bg font-semibold rounded-full transition-colors text-sm"
             >
-              Book a walkthrough
+              Request a free scan
             </button>
           </div>
         )}

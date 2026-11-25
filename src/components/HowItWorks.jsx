@@ -3,18 +3,23 @@ import React from 'react';
 const steps = [
   {
     num: '01',
-    title: 'Send your claim outline',
-    desc: 'Public data only leaves our building. Your proprietary information stays yours.',
+    title: 'Free scan',
+    desc: 'We scan the reports on your property and tell you how many pages of logs and assays they hold.',
   },
   {
     num: '02',
-    title: 'We run the model',
-    desc: 'Using provincial and federal open data, we generate a prospectivity surface across your ground.',
+    title: 'Fixed quote',
+    desc: 'You receive one price for the property before any work starts.',
   },
   {
     num: '03',
-    title: 'You get a targeting brief',
-    desc: 'An interactive Google Earth file, ranked target cells with geological drivers, and a 30-minute live walkthrough.',
+    title: 'Compile and review',
+    desc: 'We compile the reports into tables. Anything unclear becomes a question, and a geologist reviews those.',
+  },
+  {
+    num: '04',
+    title: 'Delivery',
+    desc: 'You receive the tables and check them against your own pages.',
   },
 ];
 
@@ -26,10 +31,10 @@ const HowItWorks = () => {
           How it works
         </p>
         <h2 className="text-2xl md:text-3xl font-bold text-white mb-16 text-center">
-          Three steps, no black box
+          Four steps, nothing hidden
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
           {steps.map((step) => (
             <div
               key={step.num}

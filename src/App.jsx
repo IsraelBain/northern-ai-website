@@ -1,11 +1,12 @@
 import React, { useEffect } from 'react';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
+import TheProblem from './components/TheProblem';
 import HowItWorks from './components/HowItWorks';
-import ModelExplainer from './components/ModelExplainer';
-import HonestyBlock from './components/HonestyBlock';
+import WhatYouReceive from './components/WhatYouReceive';
+import AnExample from './components/AnExample';
+import WhereWeAre from './components/WhereWeAre';
 import Team from './components/Team';
-import CredibilityStrip from './components/CredibilityStrip';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
@@ -35,11 +36,12 @@ function App() {
       <Navigation />
       <main>
         <Hero />
+        <TheProblem />
         <HowItWorks />
-        <ModelExplainer />
-        <HonestyBlock />
+        <WhatYouReceive />
+        <AnExample />
+        <WhereWeAre />
         <Team />
-        <CredibilityStrip />
         <Contact />
       </main>
       <Footer />

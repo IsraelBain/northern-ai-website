@@ -49,12 +49,11 @@ const Contact = () => {
           Get started
         </p>
         <h2 className="text-2xl md:text-3xl font-bold text-white mb-3 text-center">
-          Book a walkthrough
+          Request a free scan
         </h2>
         <p className="text-sm text-muted text-center mb-10 max-w-sm mx-auto leading-relaxed">
-          A 30-minute screen share of live model output over real ground. Or
-          start with the free first look: send your claim outline, we send back
-          a targeting brief and Google Earth file.
+          Tell us the property and the company. We reply within two working days
+          with a count of what its reports hold.
         </p>
 
         {status === 'success' ? (
@@ -134,8 +133,9 @@ const Contact = () => {
                 <option value="" disabled>
                   Select one
                 </option>
-                <option value="Free first look">Free first look</option>
-                <option value="Booking a walkthrough">Booking a walkthrough</option>
+                <option value="Free scan">Free scan</option>
+                <option value="The example">The example</option>
+                <option value="A call">A call</option>
                 <option value="Something else">Something else</option>
               </select>
             </div>
@@ -166,7 +166,7 @@ const Contact = () => {
               disabled={status === 'submitting'}
               className="w-full px-8 py-3.5 bg-accent hover:bg-accent-hover text-bg font-semibold rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed text-sm mt-2 hover:shadow-lg hover:shadow-accent/15"
             >
-              {status === 'submitting' ? 'Sending...' : 'Book a walkthrough'}
+              {status === 'submitting' ? 'Sending...' : 'Request a free scan'}
             </button>
           </form>
         )}
