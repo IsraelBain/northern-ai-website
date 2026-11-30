@@ -27,7 +27,6 @@ const Demo = () => {
             src="/demo/drill_demo.html?v=718a1b31"
             title="Interactive 3D demo with invented drilling"
             loading="lazy"
-            sandbox="allow-scripts allow-same-origin"
             className="w-full h-[70vh] md:h-[80vh] block"
             style={{ border: 'none' }}
           />
