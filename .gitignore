@@ -26,3 +26,12 @@ dist-ssr
 # Firebase
 .firebase
 firebase-debug.log
+
+# Environment variables
+.env*
+
+# Development artifacts
+AUDIT_NOTES.md
+SITE_SPEC_claude_code.md
+numbers_v2.json
+generate-icons.js
