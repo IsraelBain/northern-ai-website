@@ -1,6 +1,7 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 
-const cards = [
+const items = [
   {
     title: 'Tables',
     desc: 'Collar, survey, assay and geology as CSV files.',
@@ -19,32 +20,54 @@ const cards = [
   },
 ];
 
+const container = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.1, delayChildren: 0.15 },
+  },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 14 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: 'easeOut' } },
+};
+
 const WhatYouReceive = () => {
   return (
     <section className="py-20 md:py-28 px-6">
-      <div className="max-w-4xl mx-auto">
-        <p className="text-accent text-sm font-medium tracking-wide uppercase mb-4 text-center">
-          Deliverables
-        </p>
-        <h2 className="text-2xl md:text-3xl font-bold text-white mb-16 text-center">
+      <div className="max-w-5xl mx-auto">
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
+          className="text-2xl md:text-3xl font-serif mb-12 text-center"
+        >
           What you receive
-        </h2>
+        </motion.h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-          {cards.map((card) => (
-            <div
-              key={card.title}
-              className="border border-white/[0.06] rounded-xl p-6 bg-white/[0.02]"
+        <motion.div
+          variants={container}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-40px' }}
+          className="grid grid-cols-1 md:grid-cols-2 gap-x-16 max-w-3xl mx-auto"
+        >
+          {items.map((itm, i) => (
+            <motion.div
+              key={itm.title}
+              variants={item}
+              className={`py-5 ${i < items.length - 1 ? 'border-b border-border-light' : ''} ${i === items.length - 2 ? 'md:border-b' : ''}`}
             >
-              <h3 className="text-white font-semibold text-base mb-3">
-                {card.title}
+              <h3 className="text-ink font-semibold font-sans text-base mb-1">
+                {itm.title}
               </h3>
-              <p className="text-sm text-muted leading-relaxed">
-                {card.desc}
+              <p className="text-text-secondary text-sm leading-relaxed">
+                {itm.desc}
               </p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

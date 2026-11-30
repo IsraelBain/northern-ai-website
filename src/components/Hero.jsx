@@ -1,4 +1,15 @@
 import React from 'react';
+import { motion } from 'framer-motion';
+import HeroAnimation from './HeroAnimation';
+
+const fade = {
+  hidden: { opacity: 0, y: 20 },
+  visible: (i = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay: i * 0.12, duration: 0.5, ease: 'easeOut' },
+  }),
+};
 
 const Hero = () => {
   const scrollToContact = () => {
@@ -15,54 +26,74 @@ const Hero = () => {
   };
 
   return (
-    <section id="hero" className="relative pt-32 pb-20 md:pt-40 md:pb-28">
-      {/* Subtle radial glow */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(circle at 50% 0%, rgba(184,149,90,0.06), transparent 60%)',
-        }}
-      />
-
-      <div className="relative max-w-5xl mx-auto px-6">
-        <div className="max-w-3xl">
-          <p className="text-zinc-500 text-sm font-medium tracking-wide uppercase mb-6">
-            Historical drill data
-          </p>
-
-          <h1
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-white leading-[1.1] mb-6"
-            style={{ letterSpacing: '-0.03em' }}
-          >
-            Old drill reports, compiled into tables you can{' '}
-            <span className="text-accent">check against the page.</span>
-          </h1>
-
-          <p className="text-lg md:text-xl text-subtle max-w-2xl leading-relaxed mb-10">
-            We turn scanned drill logs into collar, survey, assay and geology
-            tables. Every row points back to its source page.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-start gap-4 mb-6">
-            <button
-              onClick={scrollToContact}
-              className="px-8 py-3.5 bg-accent hover:bg-accent-hover text-bg font-semibold rounded-full transition-all text-base hover:shadow-lg hover:shadow-accent/20"
+    <section id="hero" className="pt-28 pb-16 md:pt-36 md:pb-24">
+      <div className="max-w-5xl mx-auto px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+          {/* Text column */}
+          <div className="max-w-xl">
+            <motion.h1
+              variants={fade}
+              initial="hidden"
+              animate="visible"
+              custom={0}
+              className="text-3xl sm:text-4xl md:text-5xl font-serif leading-[1.15] mb-6"
             >
-              Request a free scan
-            </button>
-            <button
-              onClick={requestExample}
-              className="px-8 py-3.5 border border-white/[0.12] hover:border-white/[0.24] text-white font-medium rounded-full transition-all text-base"
+              Old drill reports, compiled into tables you can check against the page
+            </motion.h1>
+
+            <motion.p
+              variants={fade}
+              initial="hidden"
+              animate="visible"
+              custom={1}
+              className="text-text-secondary text-base md:text-lg leading-relaxed mb-8 max-w-prose"
             >
-              Request the example
-            </button>
+              We turn scanned, unverified historical drill logs into collar, survey,
+              assay and geology tables. Every row points back to its source page.
+            </motion.p>
+
+            <motion.div
+              variants={fade}
+              initial="hidden"
+              animate="visible"
+              custom={2}
+              className="flex flex-col sm:flex-row items-start gap-3 mb-5"
+            >
+              <button
+                onClick={scrollToContact}
+                className="px-7 py-3 bg-green hover:bg-green-dark text-white font-semibold rounded transition-colors text-sm"
+              >
+                Request a free scan
+              </button>
+              <button
+                onClick={requestExample}
+                className="px-7 py-3 border border-green text-green hover:bg-green hover:text-white font-medium rounded transition-colors text-sm"
+              >
+                Request the example
+              </button>
+            </motion.div>
+
+            <motion.p
+              variants={fade}
+              initial="hidden"
+              animate="visible"
+              custom={3}
+              className="text-sm text-text-muted leading-relaxed max-w-md"
+            >
+              Tell us the property and we tell you how many pages of logs and
+              assays its reports hold. No cost, no commitment.
+            </motion.p>
           </div>
 
-          <p className="text-sm text-muted max-w-md leading-relaxed">
-            Tell us the property and we tell you how many pages of logs and
-            assays its reports hold. No cost, no commitment.
-          </p>
+          {/* Animation column */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.6, ease: 'easeOut' }}
+            className="lg:mt-2"
+          >
+            <HeroAnimation />
+          </motion.div>
         </div>
       </div>
     </section>

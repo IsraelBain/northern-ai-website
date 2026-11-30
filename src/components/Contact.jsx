@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 
 const FORMSPREE_ID = 'xdaqvdpw';
 
@@ -40,25 +41,28 @@ const Contact = () => {
   };
 
   const inputClass =
-    'w-full px-4 py-3 bg-white/[0.03] border border-white/[0.08] rounded-lg text-white placeholder-muted focus:outline-none focus:border-accent/40 focus:ring-1 focus:ring-accent/20 transition-all text-sm';
+    'w-full px-4 py-3 bg-white border border-border rounded text-ink placeholder-text-muted focus:outline-none focus:border-green focus:ring-1 focus:ring-green/30 transition-all text-sm';
 
   return (
     <section id="contact" className="py-20 md:py-28 px-6">
-      <div className="max-w-md mx-auto">
-        <p className="text-accent text-sm font-medium tracking-wide uppercase mb-4 text-center">
-          Get started
-        </p>
-        <h2 className="text-2xl md:text-3xl font-bold text-white mb-3 text-center">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 0.5, ease: 'easeOut' }}
+        className="max-w-md mx-auto"
+      >
+        <h2 className="text-2xl md:text-3xl font-serif mb-3 text-center">
           Request a free scan
         </h2>
-        <p className="text-sm text-muted text-center mb-10 max-w-sm mx-auto leading-relaxed">
+        <p className="text-sm text-text-muted mb-10 leading-relaxed max-w-sm mx-auto text-center">
           Tell us the property and the company. We reply within two working days
           with a count of what its reports hold.
         </p>
 
         {status === 'success' ? (
-          <div className="border border-accent/30 rounded-xl p-8 text-center bg-accent/[0.03]">
-            <p className="text-accent text-base font-medium">
+          <div className="border border-green/30 rounded p-8 bg-green/5">
+            <p className="text-green text-base font-medium">
               Got it. We will reply within two business days.
             </p>
           </div>
@@ -75,7 +79,7 @@ const Contact = () => {
             />
 
             <div>
-              <label htmlFor="name" className="block text-sm text-subtle mb-1.5 font-medium">
+              <label htmlFor="name" className="block text-sm text-ink mb-1.5 font-medium font-sans">
                 Name
               </label>
               <input
@@ -90,7 +94,7 @@ const Contact = () => {
             </div>
 
             <div>
-              <label htmlFor="company" className="block text-sm text-subtle mb-1.5 font-medium">
+              <label htmlFor="company" className="block text-sm text-ink mb-1.5 font-medium font-sans">
                 Company
               </label>
               <input
@@ -104,7 +108,7 @@ const Contact = () => {
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-sm text-subtle mb-1.5 font-medium">
+              <label htmlFor="email" className="block text-sm text-ink mb-1.5 font-medium font-sans">
                 Email
               </label>
               <input
@@ -119,7 +123,7 @@ const Contact = () => {
             </div>
 
             <div>
-              <label htmlFor="interest" className="block text-sm text-subtle mb-1.5 font-medium">
+              <label htmlFor="interest" className="block text-sm text-ink mb-1.5 font-medium font-sans">
                 I am interested in
               </label>
               <select
@@ -141,7 +145,7 @@ const Contact = () => {
             </div>
 
             <div>
-              <label htmlFor="message" className="block text-sm text-subtle mb-1.5 font-medium">
+              <label htmlFor="message" className="block text-sm text-ink mb-1.5 font-medium font-sans">
                 Message
               </label>
               <textarea
@@ -156,7 +160,7 @@ const Contact = () => {
             </div>
 
             {status === 'error' && (
-              <p className="text-red-400 text-sm">
+              <p className="text-red-600 text-sm">
                 Something went wrong. Please try again.
               </p>
             )}
@@ -164,13 +168,13 @@ const Contact = () => {
             <button
               type="submit"
               disabled={status === 'submitting'}
-              className="w-full px-8 py-3.5 bg-accent hover:bg-accent-hover text-bg font-semibold rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed text-sm mt-2 hover:shadow-lg hover:shadow-accent/15"
+              className="w-full px-8 py-3 bg-green hover:bg-green-dark text-white font-semibold rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm mt-2"
             >
               {status === 'submitting' ? 'Sending...' : 'Request a free scan'}
             </button>
           </form>
         )}
-      </div>
+      </motion.div>
     </section>
   );
 };

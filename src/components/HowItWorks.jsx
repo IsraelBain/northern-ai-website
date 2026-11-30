@@ -1,56 +1,74 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 
 const steps = [
   {
-    num: '01',
     title: 'Free scan',
     desc: 'We scan the reports on your property and tell you how many pages of logs and assays they hold.',
   },
   {
-    num: '02',
     title: 'Fixed quote',
     desc: 'You receive one price for the property before any work starts.',
   },
   {
-    num: '03',
     title: 'Compile and review',
     desc: 'We compile the reports into tables. Anything unclear becomes a question, and a geologist reviews those.',
   },
   {
-    num: '04',
     title: 'Delivery',
     desc: 'You receive the tables and check them against your own pages.',
   },
 ];
 
+const container = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.1, delayChildren: 0.15 },
+  },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 14 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: 'easeOut' } },
+};
+
 const HowItWorks = () => {
   return (
     <section id="how-it-works" className="py-20 md:py-28 px-6">
-      <div className="max-w-4xl mx-auto">
-        <p className="text-accent text-sm font-medium tracking-wide uppercase mb-4 text-center">
-          How it works
-        </p>
-        <h2 className="text-2xl md:text-3xl font-bold text-white mb-16 text-center">
-          Four steps, nothing hidden
-        </h2>
+      <div className="max-w-5xl mx-auto">
+        <div className="max-w-2xl mx-auto">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.5, ease: 'easeOut' }}
+            className="text-2xl md:text-3xl font-serif mb-12 text-center"
+          >
+            How it works
+          </motion.h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-          {steps.map((step) => (
-            <div
-              key={step.num}
-              className="relative border border-white/[0.06] rounded-xl p-6 bg-white/[0.02] hover:border-accent/20 transition-colors"
-            >
-              <span className="text-zinc-500 text-xs font-mono font-bold tracking-widest">
-                {step.num}
-              </span>
-              <h3 className="text-white font-semibold text-base mt-3 mb-3">
-                {step.title}
-              </h3>
-              <p className="text-sm text-muted leading-relaxed">
-                {step.desc}
-              </p>
-            </div>
-          ))}
+          <motion.ol
+            variants={container}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-40px' }}
+            className="list-none m-0 p-0"
+          >
+            {steps.map((step, i) => (
+              <motion.li
+                key={step.title}
+                variants={item}
+                className={`py-5 ${i < steps.length - 1 ? 'border-b border-border-light' : ''}`}
+              >
+                <span className="text-ink font-semibold font-sans text-base">
+                  {step.title}
+                </span>
+                <span className="text-text-secondary ml-1">
+                  {' '}{step.desc}
+                </span>
+              </motion.li>
+            ))}
+          </motion.ol>
         </div>
       </div>
     </section>

@@ -1,6 +1,7 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
+import Demo from './components/Demo';
 import TheProblem from './components/TheProblem';
 import HowItWorks from './components/HowItWorks';
 import WhatYouReceive from './components/WhatYouReceive';
@@ -11,31 +12,15 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 
+export const COMPANY_NAME = 'Northern AI Systems';
+
 function App() {
-  useEffect(() => {
-    document.documentElement.style.scrollBehavior = 'smooth';
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('animate-fade-in');
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
-
-    const sections = document.querySelectorAll('section');
-    sections.forEach(section => observer.observe(section));
-
-    return () => {
-      sections.forEach(section => observer.unobserve(section));
-    };
-  }, []);
-
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-white">
       <Navigation />
       <main>
         <Hero />
+        <Demo />
         <TheProblem />
         <HowItWorks />
         <WhatYouReceive />

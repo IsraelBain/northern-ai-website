@@ -3,94 +3,56 @@
 @tailwind utilities;
 
 :root {
-  --bg: #09090B;
-  --accent: #B8955A;
-  --accent-hover: #C8A56A;
-  --text: #FAFAFA;
-  --text-secondary: #A1A1AA;
-  --text-muted: #71717A;
-  --border: rgba(255, 255, 255, 0.08);
+  --green: #426E6F;
+  --green-dark: #35595A;
+  --ink: #1D2F30;
+  --white: #FFFFFF;
+  --tan: #D8C7A6;
+  --tan-pale: #F3EDE1;
+  --text-secondary: #4A5E5F;
+  --text-muted: #6B7F80;
+  --border: #C8BFAB;
+  --border-light: #E2DCD0;
 }
 
 @layer base {
   body {
-    background-color: var(--bg);
-    color: var(--text);
+    background-color: var(--white);
+    color: var(--text-secondary);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     @apply min-h-screen antialiased;
-    line-height: 1.6;
+    line-height: 1.65;
+    font-size: 16px;
   }
 
   * {
     @apply scroll-smooth;
   }
-}
 
-/* Animations */
-@keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    color: var(--ink);
+    font-weight: 600;
   }
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.5s ease-out forwards;
-}
-
-section {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
-}
-
-section.animate-fade-in {
-  opacity: 1;
-  transform: translateY(0);
+@layer utilities {
+  .ruled-line {
+    border-top: 1px solid var(--border-light);
+  }
 }
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-in {
-    animation: none;
-  }
-
-  section {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg);
-}
-
-::-webkit-scrollbar-thumb {
-  background: #27272A;
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #3F3F46;
-}
-
-/* Form selects */
-select option {
-  background: var(--bg);
-  color: var(--text);
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
 }

@@ -18,47 +18,51 @@ const Navigation = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-bg/90 backdrop-blur-xl border-b border-white/[0.06]'
-          : 'bg-transparent'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white ${
+        isScrolled ? 'border-b border-border-light shadow-sm' : ''
       }`}
     >
       <div className="max-w-5xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <div
-            className="flex items-center space-x-3 cursor-pointer group"
+            className="flex items-center space-x-3 cursor-pointer"
             onClick={() => scrollTo('hero')}
           >
             <Logo className="h-9 w-9" />
-            <span className="text-base font-bold text-white tracking-tight">
+            <span className="text-base font-semibold text-ink tracking-tight font-sans">
               Northern AI
             </span>
           </div>
 
           <div className="hidden md:flex items-center space-x-8">
             <button
+              onClick={() => scrollTo('demo')}
+              className="text-text-secondary hover:text-ink transition-colors text-sm font-medium"
+            >
+              Demo
+            </button>
+            <button
               onClick={() => scrollTo('how-it-works')}
-              className="text-subtle hover:text-white transition-colors text-sm"
+              className="text-text-secondary hover:text-ink transition-colors text-sm font-medium"
             >
               How it works
             </button>
             <button
               onClick={() => scrollTo('team')}
-              className="text-subtle hover:text-white transition-colors text-sm"
+              className="text-text-secondary hover:text-ink transition-colors text-sm font-medium"
             >
               Team
             </button>
             <button
               onClick={() => scrollTo('contact')}
-              className="px-5 py-2 bg-accent hover:bg-accent-hover text-bg font-semibold rounded-full transition-all text-sm hover:shadow-lg hover:shadow-accent/15"
+              className="px-5 py-2 bg-green hover:bg-green-dark text-white font-semibold rounded transition-colors text-sm"
             >
               Request a free scan
             </button>
           </div>
 
           <button
-            className="md:hidden p-2 text-subtle"
+            className="md:hidden p-2 text-text-secondary"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -72,22 +76,28 @@ const Navigation = () => {
         </div>
 
         {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 border-t border-white/[0.06] pt-4 space-y-3">
+          <div className="md:hidden mt-4 pb-4 border-t border-border-light pt-4 space-y-3">
+            <button
+              onClick={() => scrollTo('demo')}
+              className="block w-full text-left py-2 text-text-secondary hover:text-ink transition-colors text-sm font-medium"
+            >
+              Demo
+            </button>
             <button
               onClick={() => scrollTo('how-it-works')}
-              className="block w-full text-left py-2 text-subtle hover:text-white transition-colors text-sm"
+              className="block w-full text-left py-2 text-text-secondary hover:text-ink transition-colors text-sm font-medium"
             >
               How it works
             </button>
             <button
               onClick={() => scrollTo('team')}
-              className="block w-full text-left py-2 text-subtle hover:text-white transition-colors text-sm"
+              className="block w-full text-left py-2 text-text-secondary hover:text-ink transition-colors text-sm font-medium"
             >
               Team
             </button>
             <button
               onClick={() => scrollTo('contact')}
-              className="block w-full text-center px-5 py-2 bg-accent hover:bg-accent-hover text-bg font-semibold rounded-full transition-colors text-sm"
+              className="block w-full text-center px-5 py-2 bg-green hover:bg-green-dark text-white font-semibold rounded transition-colors text-sm"
             >
               Request a free scan
             </button>

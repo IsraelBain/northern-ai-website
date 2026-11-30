@@ -7,16 +7,24 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: '#09090B',
-        accent: {
-          DEFAULT: '#B8955A',
-          hover: '#C8A56A',
+        green: {
+          DEFAULT: '#426E6F',
+          dark: '#35595A',
         },
-        muted: '#71717A',
-        subtle: '#A1A1AA',
+        ink: '#1D2F30',
+        tan: {
+          DEFAULT: '#D8C7A6',
+          pale: '#F3EDE1',
+        },
+        'text-secondary': '#4A5E5F',
+        'text-muted': '#6B7F80',
+        border: '#C8BFAB',
+        'border-light': '#E2DCD0',
       },
-      ringOffsetColor: {
-        bg: '#09090B',
+      fontFamily: {
+        serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
       },
     },
   },
