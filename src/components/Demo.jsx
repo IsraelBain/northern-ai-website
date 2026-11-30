@@ -16,15 +16,15 @@ const Demo = () => {
             Interactive 3D demo
           </h2>
           <p className="text-text-secondary leading-relaxed text-base md:text-lg">
-            Every hole, value and report page below is invented. The ground is
-            real Ontario terrain. Turn the view, pick an element, and click a
-            sample to see its report page.
+            Every hole, value and report page below is invented, and so is the
+            ground. Turn the view, pick an element, and click a sample to see
+            its report page.
           </p>
         </div>
 
         <div className="border-2 border-ink rounded-lg overflow-hidden">
           <iframe
-            src="/demo/drill_demo.html?v=e40b5e7"
+            src="/demo/drill_demo.html?v=718a1b31"
             title="Interactive 3D demo with invented drilling"
             loading="lazy"
             className="w-full h-[70vh] md:h-[80vh] block"
@@ -32,13 +32,16 @@ const Demo = () => {
           />
         </div>
 
-        <div className="mt-5 text-center">
+        <div className="mt-4 text-center space-y-2">
           <a
-            href="/demo/drill_demo.html?v=e40b5e7"
+            href="/demo/drill_demo.html?v=718a1b31"
             className="text-sm text-green hover:text-green-dark transition-colors font-medium"
           >
             Open the demo in its own page
           </a>
+          <p className="text-xs text-text-muted">
+            If the demo does not load, open it in Chrome or Edge on a computer.
+          </p>
         </div>
       </motion.div>
     </section>
