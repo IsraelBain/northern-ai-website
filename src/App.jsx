@@ -12,7 +12,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 
-export const COMPANY_NAME = 'Northern AI Systems';
+export const COMPANY_NAME = 'Northern AI';
 
 function App() {
   return (

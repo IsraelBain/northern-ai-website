@@ -5,7 +5,7 @@ const AnExample = () => {
   const scrollToContact = () => {
     const select = document.getElementById('interest');
     if (select) {
-      select.value = 'The example';
+      select.value = 'The sample';
       select.dispatchEvent(new Event('change', { bubbles: true }));
     }
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
@@ -22,19 +22,19 @@ const AnExample = () => {
       >
         <div className="max-w-2xl mx-auto text-center">
           <h2 className="text-2xl md:text-3xl font-serif mb-6">
-            An example
+            A sample
           </h2>
           <p className="text-text-secondary leading-relaxed text-base md:text-lg mb-8">
-            We can send you a two-page example showing one page of a 1984
-            unverified historical drill log beside the rows compiled from it,
-            with the full assay table for that report.
+            We can send a three-page sample from a real Ontario report. The
+            report pages, the clean table, and the holes in 3D, with technical
+            notes for your geologist.
           </p>
 
           <button
             onClick={scrollToContact}
             className="px-7 py-3 border border-green text-green hover:bg-green hover:text-white font-medium rounded transition-colors text-sm"
           >
-            Request the example
+            Request the sample
           </button>
         </div>
       </motion.div>

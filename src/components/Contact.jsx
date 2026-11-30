@@ -138,7 +138,7 @@ const Contact = () => {
                   Select one
                 </option>
                 <option value="Free scan">Free scan</option>
-                <option value="The example">The example</option>
+                <option value="The sample">The sample</option>
                 <option value="A call">A call</option>
                 <option value="Something else">Something else</option>
               </select>

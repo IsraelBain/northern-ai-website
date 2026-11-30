@@ -28,9 +28,9 @@ const WhereWeAre = () => {
             Why us
           </h2>
           <p className="text-text-secondary leading-relaxed text-base md:text-lg">
-            We are an Indigenous-owned Canadian company. We are mining people,
-            not a tech company learning the industry. We tell you what we read,
-            what we could not read, and what is not yet proven.
+            Canadian and Indigenous-owned. We are mining people, not a tech
+            company learning the industry. We tell you what we read, what we
+            could not read, and what is not yet proven.
           </p>
         </div>
 

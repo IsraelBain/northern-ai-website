@@ -9,7 +9,7 @@ const Footer = () => {
           <div className="flex items-center space-x-3">
             <Logo className="h-6 w-6" />
             <span className="text-sm text-ink font-medium font-sans">
-              Northern AI Systems
+              Northern AI
             </span>
           </div>
           <div className="flex flex-col md:flex-row items-start md:items-center gap-2 md:gap-0">
@@ -29,6 +29,7 @@ const Footer = () => {
             </span>
           </div>
         </div>
+        <p className="text-xs text-text-muted mt-4">Northern AI Mining Inc.</p>
       </div>
     </footer>
   );

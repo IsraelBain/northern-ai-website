@@ -8,7 +8,8 @@ const team = [
     name: 'Israel Bain',
     role: 'Founder',
     image: israelImg,
-    bio: 'Israel builds the compilation system and runs each project. A computer science student at Dalhousie University.',
+    bio: 'Israel builds the compilation system and runs each project.',
+    school: 'Computer science, Dalhousie University.',
   },
   {
     name: 'Noah Bain',
@@ -70,6 +71,9 @@ const Team = () => {
               <p className="text-sm text-text-secondary leading-relaxed max-w-sm">
                 {member.bio}
               </p>
+              {member.school && (
+                <p className="text-xs text-text-muted mt-1">{member.school}</p>
+              )}
             </motion.div>
           ))}
         </motion.div>

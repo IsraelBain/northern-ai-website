@@ -4,15 +4,15 @@ import { motion } from 'framer-motion';
 const items = [
   {
     title: 'Tables',
-    desc: 'Collar, survey, assay and geology as CSV files.',
+    desc: 'Collar, survey and assay as CSV files.',
   },
   {
     title: 'Source page on every row',
     desc: 'Any value can be checked against the original scan.',
   },
   {
-    title: 'Questions answered',
-    desc: 'Every doubt the reports raised, reviewed by a geologist before delivery.',
+    title: 'Questions raised',
+    desc: 'Every doubt the reports raised, listed for your geologists.',
   },
   {
     title: 'What could not be read',

@@ -16,10 +16,10 @@ const Hero = () => {
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const requestExample = () => {
+  const requestSample = () => {
     const select = document.getElementById('interest');
     if (select) {
-      select.value = 'The example';
+      select.value = 'The sample';
       select.dispatchEvent(new Event('change', { bubbles: true }));
     }
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
@@ -46,10 +46,20 @@ const Hero = () => {
               initial="hidden"
               animate="visible"
               custom={1}
-              className="text-text-secondary text-base md:text-lg leading-relaxed mb-8 max-w-prose"
+              className="text-text-secondary text-base md:text-lg leading-relaxed mb-3 max-w-prose"
             >
-              We turn scanned, unverified historical drill logs into collar, survey,
-              assay and geology tables. Every row points back to its source page.
+              We turn scanned drill logs into collar, survey and assay tables.
+              Every row points back to its source page.
+            </motion.p>
+
+            <motion.p
+              variants={fade}
+              initial="hidden"
+              animate="visible"
+              custom={1.5}
+              className="text-sm text-text-muted mb-8 max-w-prose"
+            >
+              All output is unverified historical data, for review by your own geologists.
             </motion.p>
 
             <motion.div
@@ -66,10 +76,10 @@ const Hero = () => {
                 Request a free scan
               </button>
               <button
-                onClick={requestExample}
+                onClick={requestSample}
                 className="px-7 py-3 border border-green text-green hover:bg-green hover:text-white font-medium rounded transition-colors text-sm"
               >
-                Request the example
+                Request the sample
               </button>
             </motion.div>
 

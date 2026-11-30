@@ -12,7 +12,7 @@ const steps = [
   },
   {
     title: 'Compile and review',
-    desc: 'We compile the reports into tables. Anything unclear becomes a question, and a geologist reviews those.',
+    desc: 'We compile the reports into tables. Anything we could not confirm is flagged, and anything unclear becomes a question for you.',
   },
   {
     title: 'Delivery',
