@@ -3,11 +3,11 @@ import Logo from './Logo';
 
 const Footer = () => {
   return (
-    <footer className="py-10 px-6 border-t border-border-light">
-      <div className="max-w-5xl mx-auto">
+    <footer className="py-10 px-6 bg-panel">
+      <div className="max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div className="flex items-center space-x-3">
-            <Logo className="h-6 w-6" />
+            <Logo className="h-6 w-auto" />
             <span className="text-sm text-ink font-medium font-sans">
               Northern AI
             </span>

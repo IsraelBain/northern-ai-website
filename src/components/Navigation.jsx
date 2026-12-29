@@ -18,17 +18,17 @@ const Navigation = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white ${
-        isScrolled ? 'border-b border-border-light shadow-sm' : ''
+      className={`px-6 fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white ${
+        isScrolled ? 'border-b border-border-light' : ''
       }`}
     >
-      <div className="max-w-5xl mx-auto px-6 py-4">
+      <div className="max-w-6xl mx-auto py-4">
         <div className="flex items-center justify-between">
           <div
             className="flex items-center space-x-3 cursor-pointer"
             onClick={() => scrollTo('hero')}
           >
-            <Logo className="h-9 w-9" />
+            <Logo className="h-8 w-auto" />
             <span className="text-base font-semibold text-ink tracking-tight font-sans">
               Northern AI
             </span>
@@ -55,7 +55,7 @@ const Navigation = () => {
             </button>
             <button
               onClick={() => scrollTo('contact')}
-              className="px-5 py-2 bg-green hover:bg-green-dark text-white font-semibold rounded transition-colors text-sm"
+              className="button-dark !px-5 !py-2"
             >
               Request a free scan
             </button>
@@ -97,7 +97,7 @@ const Navigation = () => {
             </button>
             <button
               onClick={() => scrollTo('contact')}
-              className="block w-full text-center px-5 py-2 bg-green hover:bg-green-dark text-white font-semibold rounded transition-colors text-sm"
+              className="block w-full text-center button-dark !px-5 !py-2"
             >
               Request a free scan
             </button>

@@ -14,7 +14,7 @@ const ScrollToTop = () => {
   return (
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      className="fixed bottom-6 right-6 z-50 p-3 border border-border-light rounded-full bg-white shadow-sm text-green hover:text-green-dark transition-colors"
+      className="fixed bottom-6 right-6 z-50 p-3 border border-border-light bg-white text-ink hover:bg-panel transition-colors"
       aria-label="Scroll to top"
     >
       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

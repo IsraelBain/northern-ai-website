@@ -1,76 +1,19 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import Section, { Rows } from './Section';
 
 const items = [
-  {
-    title: 'Tables',
-    desc: 'Collar, survey and assay as CSV files.',
-  },
-  {
-    title: 'Source page on every row',
-    desc: 'Any value can be checked against the original scan.',
-  },
-  {
-    title: 'Questions raised',
-    desc: 'Every doubt the reports raised, listed for your geologists.',
-  },
-  {
-    title: 'What could not be read',
-    desc: 'A plain list, so nothing is silently missing.',
-  },
+  { title: 'Drill tables', desc: 'Collar, survey, assay and rock tables, as CSV files and in Excel.' },
+  { title: '3D view', desc: 'The holes with their rock and grades. It opens in any browser.' },
+  { title: 'Best intervals', desc: 'The best gold intervals the reports hold.' },
+  { title: 'Core with no sample', desc: 'Logged core that has no sample in the reports.' },
+  { title: 'Open questions', desc: 'What the reports contradict or leave out, and what we could not read.' },
+  { title: 'Full record', desc: 'The report page behind every row, so any value can be checked.' },
 ];
 
-const container = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.1, delayChildren: 0.15 },
-  },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 14 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: 'easeOut' } },
-};
-
-const WhatYouReceive = () => {
-  return (
-    <section className="py-20 md:py-28 px-6">
-      <div className="max-w-5xl mx-auto">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="text-2xl md:text-3xl font-serif mb-12 text-center"
-        >
-          What you receive
-        </motion.h2>
-
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-40px' }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-x-16 max-w-3xl mx-auto"
-        >
-          {items.map((itm, i) => (
-            <motion.div
-              key={itm.title}
-              variants={item}
-              className={`py-5 ${i < items.length - 1 ? 'border-b border-border-light' : ''} ${i === items.length - 2 ? 'md:border-b' : ''}`}
-            >
-              <h3 className="text-ink font-semibold font-sans text-base mb-1">
-                {itm.title}
-              </h3>
-              <p className="text-text-secondary text-sm leading-relaxed">
-                {itm.desc}
-              </p>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-    </section>
-  );
-};
+const WhatYouReceive = () => (
+  <Section id="what-you-receive" title="What you receive">
+    <Rows items={items} />
+  </Section>
+);
 
 export default WhatYouReceive;

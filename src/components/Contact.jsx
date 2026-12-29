@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import Section from './Section';
 
 const FORMSPREE_ID = 'xdaqvdpw';
 
@@ -41,29 +41,20 @@ const Contact = () => {
   };
 
   const inputClass =
-    'w-full px-4 py-3 bg-white border border-border rounded text-ink placeholder-text-muted focus:outline-none focus:border-green focus:ring-1 focus:ring-green/30 transition-all text-sm';
+    'w-full px-4 py-3 bg-white border border-border text-ink placeholder-text-muted focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink transition-colors text-base';
 
   return (
-    <section id="contact" className="py-20 md:py-28 px-6">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.5, ease: 'easeOut' }}
-        className="max-w-md mx-auto"
-      >
-        <h2 className="text-2xl md:text-3xl font-serif mb-3 text-center">
-          Request a free scan
-        </h2>
-        <p className="text-sm text-text-muted mb-10 leading-relaxed max-w-sm mx-auto text-center">
+    <Section id="contact" title="Request a free scan">
+      <div className="max-w-lg">
+        <p className="mb-8">
           Tell us the property and the company. We reply within two working days
           with a count of what its reports hold.
         </p>
 
         {status === 'success' ? (
-          <div className="border border-green/30 rounded p-8 bg-green/5">
-            <p className="text-green text-base font-medium">
-              Got it. We will reply within two business days.
+          <div className="border-t-2 border-ink py-6">
+            <p className="text-ink font-medium">
+              Got it. We will reply within two working days.
             </p>
           </div>
         ) : (
@@ -168,14 +159,14 @@ const Contact = () => {
             <button
               type="submit"
               disabled={status === 'submitting'}
-              className="w-full px-8 py-3 bg-green hover:bg-green-dark text-white font-semibold rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm mt-2"
+              className="button-dark w-full disabled:opacity-50 disabled:cursor-not-allowed mt-2"
             >
               {status === 'submitting' ? 'Sending...' : 'Request a free scan'}
             </button>
           </form>
         )}
-      </motion.div>
-    </section>
+      </div>
+    </Section>
   );
 };
 

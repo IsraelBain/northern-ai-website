@@ -1,307 +1,158 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
 
-const DATA = {
-  property: 'Birch Lake',
-  hole: 'BL-84-07',
-  from: '42.0',
-  to: '43.5',
-  au: '3.8',
-  dip: -50,
-  azimuth: 180,
-  source: 'p. 14',
-};
+const HOLE = { name: 'BL-84-07', dip: 50, length: 90, page: 14 };
 
-/* Stage 1: Scanned log sheet */
-const ScannedLog = () => {
-  const lines = [
-    { label: 'Property', value: DATA.property },
-    { label: 'Hole ID', value: DATA.hole },
-    { label: 'From (m)', value: DATA.from },
-    { label: 'To (m)', value: DATA.to },
-    { label: 'Au (g/t)', value: DATA.au },
-    { label: 'Dip', value: `${DATA.dip}\u00B0` },
-    { label: 'Azimuth', value: `${DATA.azimuth}\u00B0` },
-  ];
+const SAMPLES = [
+  { from: '39.0', to: '40.5', rock: 'Andesite, massive', sample: '4116', au: '0.04' },
+  { from: '40.5', to: '42.0', rock: 'Andesite, sheared', sample: '4117', au: '0.62' },
+  { from: '42.0', to: '43.5', rock: 'Quartz vein, pyrite', sample: '4118', au: '3.80' },
+  { from: '43.5', to: '45.0', rock: 'Andesite, sheared', sample: '4119', au: '1.15' },
+  { from: '45.0', to: '46.5', rock: 'Andesite, massive', sample: '4120', au: '0.09' },
+];
 
-  return (
-    <div
-      className="w-full h-full rounded p-5 font-mono text-sm"
-      style={{
-        backgroundColor: '#F3EDE1',
-        backgroundImage:
-          'repeating-linear-gradient(transparent, transparent 27px, #C8BFAB33 27px, #C8BFAB33 28px)',
-      }}
-    >
-      <div className="text-text-muted text-xs mb-4">
-        DRILL LOG (unverified historical)
-      </div>
-      {lines.map((line, i) => (
-        <motion.div
-          key={line.label}
-          initial={{ opacity: 0, x: -6 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: i * 0.15, duration: 0.3 }}
-          className="flex justify-between py-0.5"
-        >
-          <span className="text-text-muted">{line.label}</span>
-          <span className="text-ink font-medium">{line.value}</span>
-        </motion.div>
-      ))}
+const Report = () => (
+  <div className="font-typed text-[12px] sm:text-[13px] text-ink bg-panel border border-border-light p-4 sm:p-5 h-full">
+    <div className="flex justify-between mb-1">
+      <span>DRILL LOG</span>
+      <span>Page {HOLE.page}</span>
     </div>
-  );
-};
-
-/* Stage 2: Table row */
-const TableRow = () => {
-  const headers = ['Hole', 'From', 'To', 'Au g/t', 'Source'];
-  const values = [DATA.hole, DATA.from, DATA.to, DATA.au, DATA.source];
-
-  return (
-    <div className="w-full h-full flex flex-col justify-center px-2">
-      <table className="w-full text-sm" style={{ fontFeatureSettings: '"tnum"' }}>
-        <thead>
-          <motion.tr
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.4 }}
-          >
-            {headers.map((h) => (
-              <th
-                key={h}
-                className="text-left text-text-muted font-medium text-xs pb-3 pr-3 border-b border-border-light"
-              >
-                {h}
-              </th>
-            ))}
-          </motion.tr>
-        </thead>
-        <tbody>
-          <motion.tr
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.4 }}
-          >
-            {values.map((v, i) => (
-              <td key={i} className="text-ink py-3 pr-3 font-medium">
-                {v}
-              </td>
-            ))}
-          </motion.tr>
-        </tbody>
-      </table>
+    <div className="mb-4">
+      Hole {HOLE.name}, dip -{HOLE.dip}, bearing 180
     </div>
-  );
-};
-
-/* Stage 3: Section view SVG */
-const SectionView = () => {
-  const dipRad = (DATA.dip * Math.PI) / 180;
-  const holeLength = 120;
-  const startX = 100;
-  const startY = 30;
-  const endX = startX + holeLength * Math.cos(dipRad + Math.PI / 2);
-  const endY = startY + holeLength * Math.sin(dipRad + Math.PI / 2);
-
-  /* Interval highlight */
-  const totalDepth = 100;
-  const fromFrac = parseFloat(DATA.from) / totalDepth;
-  const toFrac = parseFloat(DATA.to) / totalDepth;
-  const intStartX = startX + (endX - startX) * fromFrac;
-  const intStartY = startY + (endY - startY) * fromFrac;
-  const intEndX = startX + (endX - startX) * toFrac;
-  const intEndY = startY + (endY - startY) * toFrac;
-
-  /* Label position */
-  const labelX = (intStartX + intEndX) / 2 + 18;
-  const labelY = (intStartY + intEndY) / 2;
-
-  return (
-    <div className="w-full h-full flex flex-col justify-center items-center px-2">
-      <svg viewBox="0 0 200 160" className="w-full max-w-[280px]" role="img" aria-label="Cross-section showing drill hole BL-84-07 with gold intercept at 42 to 43.5 metres">
-        {/* Depth ticks */}
-        {[0, 25, 50, 75, 100].map((d) => {
-          const frac = d / totalDepth;
-          const tx = startX + (endX - startX) * frac - 24;
-          const ty = startY + (endY - startY) * frac;
-          return (
-            <text key={d} x={tx} y={ty + 3} className="fill-text-muted" fontSize="7" fontFamily="Inter">
-              {d}m
-            </text>
-          );
-        })}
-
-        {/* Surface line */}
-        <motion.line
-          x1="10" y1="28" x2="190" y2="28"
-          stroke="#C8BFAB"
-          strokeWidth="1.5"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 0.6 }}
-        />
-
-        {/* Collar marker */}
-        <circle cx={startX} cy={startY} r="3" fill="#426E6F" />
-
-        {/* Drill hole trace */}
-        <motion.line
-          x1={startX}
-          y1={startY}
-          x2={endX}
-          y2={endY}
-          stroke="#1D2F30"
-          strokeWidth="1.5"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ delay: 0.6, duration: 0.8 }}
-        />
-
-        {/* Interval highlight */}
-        <motion.line
-          x1={intStartX}
-          y1={intStartY}
-          x2={intEndX}
-          y2={intEndY}
-          stroke="#D8C7A6"
-          strokeWidth="6"
-          strokeLinecap="round"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5, duration: 0.4 }}
-        />
-
-        {/* Label */}
-        <motion.g
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.8, duration: 0.4 }}
-        >
-          <text
-            x={labelX}
-            y={labelY}
-            fontSize="9"
-            fontFamily="Inter"
-            fontWeight="600"
-            className="fill-ink"
-          >
-            {DATA.au} g/t Au
-          </text>
-          <text
-            x={labelX}
-            y={labelY + 11}
-            fontSize="7"
-            fontFamily="Inter"
-            className="fill-text-muted"
-          >
-            {DATA.from}{'\u2013'}{DATA.to} m
-          </text>
-        </motion.g>
-      </svg>
-    </div>
-  );
-};
-
-/* Static fallback for reduced motion */
-const StaticView = () => (
-  <div className="w-full space-y-6 px-1">
-    <div>
-      <div className="text-xs text-text-muted mb-2">1. Scanned log</div>
-      <div
-        className="rounded p-4 font-mono text-xs"
-        style={{ backgroundColor: '#F3EDE1' }}
-      >
-        <div className="flex justify-between"><span className="text-text-muted">Hole ID</span><span className="text-ink">{DATA.hole}</span></div>
-        <div className="flex justify-between"><span className="text-text-muted">From</span><span className="text-ink">{DATA.from} m</span></div>
-        <div className="flex justify-between"><span className="text-text-muted">To</span><span className="text-ink">{DATA.to} m</span></div>
-        <div className="flex justify-between"><span className="text-text-muted">Au</span><span className="text-ink">{DATA.au} g/t</span></div>
-      </div>
-    </div>
-    <div>
-      <div className="text-xs text-text-muted mb-2">2. Compiled table</div>
-      <table className="w-full text-xs" style={{ fontFeatureSettings: '"tnum"' }}>
-        <thead>
-          <tr>
-            {['Hole', 'From', 'To', 'Au g/t', 'Source'].map((h) => (
-              <th key={h} className="text-left text-text-muted font-medium pb-2 pr-2 border-b border-border-light">{h}</th>
-            ))}
+    <table className="w-full">
+      <thead>
+        <tr className="border-y border-ink text-left">
+          <th className="font-normal py-1">From</th>
+          <th className="font-normal">To</th>
+          <th className="font-normal">Rock</th>
+          <th className="font-normal text-right">Au</th>
+        </tr>
+      </thead>
+      <tbody>
+        {SAMPLES.map((s) => (
+          <tr key={s.sample}>
+            <td className="py-1.5">{s.from}</td>
+            <td>{s.to}</td>
+            <td>{s.rock}</td>
+            <td className="text-right">{s.au}</td>
           </tr>
-        </thead>
-        <tbody>
-          <tr>
-            {[DATA.hole, DATA.from, DATA.to, DATA.au, DATA.source].map((v, i) => (
-              <td key={i} className="text-ink py-2 pr-2">{v}</td>
-            ))}
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div>
-      <div className="text-xs text-text-muted mb-2">3. Section view</div>
-      <svg viewBox="0 0 200 100" className="w-full max-w-[240px]" role="img" aria-label="Static cross-section of drill hole">
-        <line x1="10" y1="20" x2="190" y2="20" stroke="#C8BFAB" strokeWidth="1.5" />
-        <circle cx="100" cy="20" r="3" fill="#426E6F" />
-        <line x1="100" y1="20" x2="170" y2="90" stroke="#1D2F30" strokeWidth="1.5" />
-        <line x1="129" y1="49" x2="132" y2="52" stroke="#D8C7A6" strokeWidth="6" strokeLinecap="round" />
-        <text x="140" y="52" fontSize="8" fontFamily="Inter" fontWeight="600" fill="#1D2F30">{DATA.au} g/t Au</text>
-      </svg>
-    </div>
+        ))}
+      </tbody>
+    </table>
   </div>
 );
 
-const STAGE_DURATION = 2000;
-const HOLD_DURATION = 3000;
-const TOTAL_CYCLE = STAGE_DURATION * 3 + HOLD_DURATION;
+const Table = () => (
+  <table className="w-full text-[13px] sm:text-sm tabular-nums">
+    <thead>
+      <tr className="border-t-2 border-b border-ink text-ink text-right">
+        {['From m', 'To m', 'Sample', 'Au g/t', 'Page'].map((h) => (
+          <th key={h} className="font-semibold py-2.5 px-1">{h}</th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {SAMPLES.map((s) => (
+        <tr key={s.sample} className="border-b border-border-light text-ink text-right">
+          {[s.from, s.to, s.sample, s.au, HOLE.page].map((v, i) => (
+            <td key={i} className="py-3 px-1">{v}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+);
 
-const stages = [ScannedLog, TableRow, SectionView];
+const COLLAR = { x: 70, y: 40 };
+const SCALE = 3.1;
+const ANGLE = (HOLE.dip * Math.PI) / 180;
+const at = (depth) => ({
+  x: COLLAR.x + depth * SCALE * Math.cos(ANGLE),
+  y: COLLAR.y + depth * SCALE * Math.sin(ANGLE),
+});
+const grade = (au) => {
+  if (au >= 1) return { color: '#db4327', width: 17 };
+  if (au >= 0.5) return { color: '#f08c1f', width: 13 };
+  return { color: '#9a9a9a', width: 9 };
+};
+
+const Holes = () => {
+  const end = at(HOLE.length);
+  const best = at(42.75);
+  return (
+    <svg viewBox="0 0 380 280" className="w-full h-full" role="img" aria-label="Section of invented hole BL-84-07 with 3.80 g/t gold from 42.0 to 43.5 metres">
+      {[25, 50].map((depth) => (
+        <g key={depth}>
+          <path d={`M20 ${COLLAR.y + depth * SCALE}H360`} stroke="#dcdcdc" />
+          <text x="20" y={COLLAR.y + depth * SCALE - 5} fontSize="11" fill="#6b6b6b">{depth} m below surface</text>
+        </g>
+      ))}
+      <path d={`M20 ${COLLAR.y}H360`} stroke="#161616" strokeWidth="1.5" />
+      <path d={`M${COLLAR.x} ${COLLAR.y}L${end.x} ${end.y}`} stroke="#7a7a7a" strokeWidth="4" />
+      {SAMPLES.map((s) => {
+        const a = at(Number(s.from));
+        const b = at(Number(s.to));
+        const { color, width } = grade(Number(s.au));
+        return <path key={s.sample} d={`M${a.x} ${a.y}L${b.x} ${b.y}`} stroke={color} strokeWidth={width} />;
+      })}
+      <circle cx={COLLAR.x} cy={COLLAR.y} r="6" fill="#426E6F" />
+      <text x={COLLAR.x} y={COLLAR.y - 13} textAnchor="middle" fontSize="13" fontWeight="600" fill="#161616">{HOLE.name}</text>
+      <text x={best.x + 24} y={best.y - 6} fontSize="13" fontWeight="600" fill="#161616">3.80 g/t over 1.5 m</text>
+    </svg>
+  );
+};
+
+const STAGES = [
+  { name: 'The report', View: Report },
+  { name: 'The table', View: Table },
+  { name: 'The hole', View: Holes },
+];
 
 const HeroAnimation = () => {
-  const prefersReducedMotion = useReducedMotion();
   const [stage, setStage] = useState(0);
+  const [playing, setPlaying] = useState(
+    () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (!playing) return undefined;
+    const timer = setInterval(() => setStage((s) => (s + 1) % STAGES.length), 4000);
+    return () => clearInterval(timer);
+  }, [playing]);
 
-    let timers = [];
-    const run = () => {
-      setStage(0);
-      /* Schedule stage transitions */
-      timers.push(setTimeout(() => setStage(1), STAGE_DURATION));
-      timers.push(setTimeout(() => setStage(2), STAGE_DURATION * 2));
-      timers.push(setTimeout(run, TOTAL_CYCLE));
-    };
-    run();
-
-    return () => timers.forEach(clearTimeout);
-  }, [prefersReducedMotion]);
-
-  if (prefersReducedMotion) {
-    return (
-      <div className="border border-border-light rounded-lg p-5">
-        <StaticView />
-      </div>
-    );
-  }
-
-  const StageComponent = stages[stage];
+  const choose = (i) => {
+    setPlaying(false);
+    setStage(i);
+  };
 
   return (
-    <div className="border border-border-light rounded-lg p-5 relative min-h-[280px] md:min-h-[320px] flex flex-col">
-      <div className="flex-1 relative">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={stage}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
-            className="absolute inset-0"
+    <div>
+      <div className="flex border-b border-border-light mb-5">
+        {STAGES.map(({ name }, i) => (
+          <button
+            key={name}
+            onClick={() => choose(i)}
+            aria-pressed={i === stage}
+            className={`flex-1 text-left text-sm pb-2.5 -mb-px border-b-2 transition-colors ${
+              i === stage ? 'border-ink text-ink font-semibold' : 'border-transparent text-text-muted hover:text-ink'
+            }`}
           >
-            <StageComponent />
-          </motion.div>
-        </AnimatePresence>
+            {name}
+          </button>
+        ))}
       </div>
-      <p className="text-xs text-text-muted mt-3 text-center">Invented data for illustration</p>
+      <div className="grid h-[280px]">
+        {STAGES.map(({ name, View }, i) => (
+          <div
+            key={name}
+            aria-hidden={i !== stage}
+            className={`[grid-area:1/1] min-w-0 h-[280px] transition-opacity duration-500 ${i === stage ? 'opacity-100' : 'opacity-0'}`}
+          >
+            <View />
+          </div>
+        ))}
+      </div>
+      <p className="text-xs text-text-muted mt-4">Invented data, for illustration.</p>
     </div>
   );
 };
