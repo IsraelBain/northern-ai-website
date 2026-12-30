@@ -19,9 +19,8 @@ const reasons = [
 const WhereWeAre = () => (
   <Section title="Why us">
     <p className="text-lg md:text-xl leading-relaxed text-ink mb-8">
-      Canadian and Indigenous-owned. We are mining people, not a tech company
-      learning the industry. We tell you what we read, what we could not read,
-      and what is not yet proven.
+      Canadian and Indigenous-owned. We tell you what we read, what we could not
+      read, and what is not yet proven.
     </p>
     <Rows items={reasons} />
   </Section>
