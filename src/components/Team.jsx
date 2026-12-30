@@ -13,9 +13,9 @@ const team = [
   },
   {
     name: 'Noah Bain',
-    role: 'Technical Advisor, EIT',
+    role: 'Technical Advisor, P.Eng.',
     image: noahImg,
-    bio: 'Noah advises on mining industry fit and operations. An EIT in mechanical engineering, working across owner\'s teams for junior miners in early stage project engineering, technical advisory, materials handling and logistics, he brings ground level judgment on what makes a target drillable, permittable and economically viable.',
+    bio: 'Noah advises on mining industry fit and operations. A mechanical engineer working across owner\'s teams for junior miners in early stage project engineering, technical advisory, materials handling and logistics, he brings ground level judgment on what makes a target drillable, permittable and economically viable.',
   },
 ];
 
