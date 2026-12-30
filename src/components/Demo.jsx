@@ -1,12 +1,12 @@
 import React from 'react';
 import Section from './Section';
 
-const DEMO = '/demo/drill_demo.html?v=archivo1';
+const DEMO = '/demo/drill_demo.html?v=rocks1';
 
 const Demo = () => (
   <Section id="demo" title="The 3D view" wide>
     <p className="max-w-2xl mb-6">
-      Turn it, pick an element, and click a sample to see its report page. Every
+      Turn it, see the rock and the gold, and click a sample to see its report page. Every
       hole, value and report page in this demo is invented, and so is the ground.
     </p>
     <div className="border border-border">

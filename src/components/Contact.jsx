@@ -7,6 +7,7 @@ const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
     company: '',
+    property: '',
     email: '',
     interest: '',
     message: '',
@@ -28,6 +29,7 @@ const Contact = () => {
         body: JSON.stringify({
           name: formData.name,
           company: formData.company,
+          property: formData.property,
           email: formData.email,
           interest: formData.interest,
           message: formData.message,
@@ -44,11 +46,16 @@ const Contact = () => {
     'w-full px-4 py-3 bg-white border border-border text-ink placeholder-text-muted focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink transition-colors text-base';
 
   return (
-    <Section id="contact" title="Request a free scan">
+    <Section id="contact" title="Contact us">
       <div className="max-w-lg">
         <p className="mb-8">
-          Tell us the property and the company. We reply within two working days
-          with a count of what its reports hold.
+          For a free scan, tell us the property. We reply within two working
+          days with a count of the log and assay pages in its reports. You can
+          also write to{' '}
+          <a href="mailto:systemsnorthernai@gmail.com" className="text-ink underline underline-offset-4 hover:text-green break-words">
+            systemsnorthernai@gmail.com
+          </a>
+          .
         </p>
 
         {status === 'success' ? (
@@ -99,6 +106,20 @@ const Contact = () => {
             </div>
 
             <div>
+              <label htmlFor="property" className="block text-sm text-ink mb-1.5 font-medium font-sans">
+                Property, township or report number
+              </label>
+              <input
+                type="text"
+                id="property"
+                name="property"
+                value={formData.property}
+                onChange={handleChange}
+                className={inputClass}
+              />
+            </div>
+
+            <div>
               <label htmlFor="email" className="block text-sm text-ink mb-1.5 font-medium font-sans">
                 Email
               </label>
@@ -129,6 +150,7 @@ const Contact = () => {
                   Select one
                 </option>
                 <option value="Free scan">Free scan</option>
+                <option value="One report">One report</option>
                 <option value="The sample">The sample</option>
                 <option value="A call">A call</option>
                 <option value="Something else">Something else</option>
@@ -137,12 +159,11 @@ const Contact = () => {
 
             <div>
               <label htmlFor="message" className="block text-sm text-ink mb-1.5 font-medium font-sans">
-                Message
+                Message (optional)
               </label>
               <textarea
                 id="message"
                 name="message"
-                required
                 value={formData.message}
                 onChange={handleChange}
                 rows="4"
@@ -152,7 +173,7 @@ const Contact = () => {
 
             {status === 'error' && (
               <p className="text-red-600 text-sm">
-                Something went wrong. Please try again.
+                Something went wrong. Please try again, or write to us at the address above.
               </p>
             )}
 
@@ -161,7 +182,7 @@ const Contact = () => {
               disabled={status === 'submitting'}
               className="button-dark w-full disabled:opacity-50 disabled:cursor-not-allowed mt-2"
             >
-              {status === 'submitting' ? 'Sending...' : 'Request a free scan'}
+              {status === 'submitting' ? 'Sending...' : 'Send'}
             </button>
           </form>
         )}

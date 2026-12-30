@@ -12,7 +12,7 @@ const reasons = [
   },
   {
     title: 'Ontario, 1940s to present',
-    desc: 'Our work so far covers typed and handwritten drill reports across Ontario. We have not published an accuracy figure yet, so a first job can be one report that your geologist checks.',
+    desc: 'Our work so far covers typed and handwritten drill reports across Ontario. We have not published an accuracy figure yet, which is why you can start with one report and check it yourself.',
   },
 ];
 

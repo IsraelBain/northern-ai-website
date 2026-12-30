@@ -1,7 +1,7 @@
 import React from 'react';
 import Section from './Section';
-import israelImg from '../assets/israel.png';
-import noahImg from '../assets/noah.png';
+import israelImg from '../assets/israel.jpg';
+import noahImg from '../assets/noah.jpg';
 
 const team = [
   {

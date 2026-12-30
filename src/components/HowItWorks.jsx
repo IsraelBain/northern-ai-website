@@ -12,7 +12,7 @@ const steps = [
   },
   {
     title: 'Compile and review',
-    desc: 'We compile the reports. Anything we could not confirm is flagged, and anything unclear becomes a question for you.',
+    desc: 'AI software reads the pages and we run checks on the results. Values the checks doubt are marked, and unclear ones become questions for you.',
   },
   {
     title: 'Delivery',

@@ -48,6 +48,12 @@ const Navigation = () => {
               How it works
             </button>
             <button
+              onClick={() => scrollTo('price')}
+              className="text-text-secondary hover:text-ink transition-colors text-sm font-medium"
+            >
+              Price
+            </button>
+            <button
               onClick={() => scrollTo('team')}
               className="text-text-secondary hover:text-ink transition-colors text-sm font-medium"
             >
