@@ -6,7 +6,7 @@ const items = [
   { title: 'One report', desc: 'C$2,500 for one public Ontario drill report of up to 200 pages.' },
   { title: 'Payment', desc: 'Half to start, and half when you accept the work.' },
   { title: 'If you go on', desc: 'The C$2,500 comes off the price of the full property when you order it within 90 days.' },
-  { title: 'Full property', desc: 'A fixed quote by the number of holes, from C$12,000.' },
+  { title: 'Full property', desc: 'A fixed price by the number of holes, from C$12,000. That covers up to 3,500 pages of reports. Larger properties are quoted.' },
 ];
 
 const StartSmall = () => (
