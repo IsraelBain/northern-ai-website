@@ -96,6 +96,12 @@ const Navigation = () => {
               How it works
             </button>
             <button
+              onClick={() => scrollTo('price')}
+              className="block w-full text-left py-2 text-text-secondary hover:text-ink transition-colors text-sm font-medium"
+            >
+              Price
+            </button>
+            <button
               onClick={() => scrollTo('team')}
               className="block w-full text-left py-2 text-text-secondary hover:text-ink transition-colors text-sm font-medium"
             >

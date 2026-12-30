@@ -1,7 +1,7 @@
 import React from 'react';
 import Section from './Section';
 
-const DEMO = '/demo/drill_demo.html?v=rocks1';
+const DEMO = '/demo/drill_demo.html?v=rocks2';
 
 const Demo = () => (
   <Section id="demo" title="The 3D view" wide>

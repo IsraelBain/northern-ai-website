@@ -11,7 +11,7 @@ const steps = [
     desc: 'You receive one price before any work starts.',
   },
   {
-    title: 'Compile and review',
+    title: 'Compile and check',
     desc: 'AI software reads the pages and we run checks on the results. Values the checks doubt are marked, and unclear ones become questions for you.',
   },
   {

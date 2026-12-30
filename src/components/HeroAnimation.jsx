@@ -11,7 +11,7 @@ const SAMPLES = [
 ];
 
 const Report = () => (
-  <div className="font-typed text-[12px] sm:text-[13px] text-ink bg-panel border border-border-light p-4 sm:p-5 h-full">
+  <div className="font-typed text-[10px] sm:text-[13px] text-ink bg-panel border border-border-light p-4 sm:p-5 h-full">
     <div className="flex justify-between mb-1">
       <span>DRILL LOG</span>
       <span>Page {HOLE.page}</span>
@@ -22,10 +22,11 @@ const Report = () => (
     <table className="w-full">
       <thead>
         <tr className="border-y border-ink text-left">
-          <th className="font-normal py-1">From</th>
-          <th className="font-normal">To</th>
+          <th className="font-normal py-1">From m</th>
+          <th className="font-normal">To m</th>
           <th className="font-normal">Rock</th>
-          <th className="font-normal text-right">Au</th>
+          <th className="font-normal">Sample</th>
+          <th className="font-normal text-right">Au g/t</th>
         </tr>
       </thead>
       <tbody>
@@ -33,7 +34,8 @@ const Report = () => (
           <tr key={s.sample}>
             <td className="py-1.5">{s.from}</td>
             <td>{s.to}</td>
-            <td>{s.rock}</td>
+            <td className="pr-2">{s.rock}</td>
+            <td>{s.sample}</td>
             <td className="text-right">{s.au}</td>
           </tr>
         ))}

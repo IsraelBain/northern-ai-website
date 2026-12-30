@@ -3,8 +3,8 @@ import Section, { Rows } from './Section';
 
 const reasons = [
   {
-    title: 'Checked against the page',
-    desc: 'You get the page number, so you can check any value yourself.',
+    title: 'You can check every value',
+    desc: 'The full record gives the report page of each row.',
   },
   {
     title: 'Gaps reported',
